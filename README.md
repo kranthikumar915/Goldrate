@@ -25,7 +25,7 @@ step, no CDN dependencies) plus two Vercel serverless API routes.
 2. In Vercel: **Add New → Project → Import** the repository.
 3. Framework preset: **Other**. No build command, no output directory.
 4. Deploy. You get a free `https://<project>.vercel.app` domain with HTTPS.
-5. After deployment, replace `goldrate.vercel.app` with your real domain in:
+5. After deployment, replace `goldratetoday.in` with your real domain in:
    `index.html` (canonical + Open Graph), `robots.txt`, and `sitemap.xml`.
 6. Optional custom domain later: Vercel project → **Settings → Domains**, then
    follow the DNS instructions at your registrar. HTTPS is automatic.

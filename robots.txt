@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Replace with your production domain after deployment.
-Sitemap: https://goldrate.vercel.app/sitemap.xml
+Sitemap: https://goldratetoday.in/sitemap.xml
