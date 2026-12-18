@@ -1,0 +1,1 @@
+{"description":"GoldRate – Precious Metals Tracker: daily gold, silver and platinum rates by Indian city.","engines":{"node":">=18"},"name":"goldrate","private":true,"scripts":{"check":"node --check app.js && node --check api/_lib.js && node --check api/rates.js && node --check api/history.js","dev":"vercel dev"},"version":"1.0.0"}

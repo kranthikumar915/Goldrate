@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Rate Today in Hyderabad – 24K, 22K, 18K Gold, Silver &amp; Platinum Prices | GoldRate</title>
+<meta name="description" content="Check today's gold rate in Hyderabad and 36 Indian cities: 24K, 22K and 18K gold per gram, silver per gram and kg, platinum per gram, with history, charts and a GST &amp; making-charges calculator.">
+<!-- Replace the canonical/OG domain with your production domain after deployment. -->
+<link rel="canonical" href="https://goldrate.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GoldRate – Precious Metals Tracker">
+<meta property="og:title" content="Gold Rate Today in India – Gold, Silver &amp; Platinum Prices by City">
+<meta property="og:description" content="Daily 24K, 22K, 18K gold, silver and platinum rates for 36 Indian cities, with history, charts and a jewellery price calculator.">
+<meta property="og:url" content="https://goldrate.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gold Rate Today in India | GoldRate">
+<meta name="twitter:description" content="Gold, silver and platinum rates by Indian city, updated daily with history and a GST calculator.">
+<meta name="theme-color" content="#b8860b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%99%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"GoldRate – Precious Metals Tracker","url":"https://goldrate.vercel.app/"},
+{"@type":"WebPage","name":"Gold Rate Today in India","description":"Daily gold, silver and platinum rates by Indian city.","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldrate.vercel.app/"},{"@type":"ListItem","position":2,"name":"Gold Rate Today"}]}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="/" aria-label="GoldRate home"><span class="logo-mark" aria-hidden="true">◆</span> GoldRate</a>
+  <nav aria-label="Main">
+    <a href="#rates">Rates</a><a href="#history">History</a><a href="#insights">Insights</a><a href="#calculator">Calculator</a>
+  </nav>
+  <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">◐</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 id="pageTitle">Gold Rate Today in Hyderabad</h1>
+    <p class="lede">Live-published gold, silver and platinum rates for your city — with yesterday’s rate, recent history and a jewellery price calculator.</p>
+    <div class="controls" role="search">
+      <label>City
+        <input id="citySearch" list="cityList" placeholder="Search city…" autocomplete="off" aria-label="Search city">
+        <datalist id="cityList"></datalist>
+      </label>
+      <label>Select city
+        <select id="citySelect" aria-label="Select city"></select>
+      </label>
+      <button id="favBtn" class="btn ghost" type="button" aria-pressed="false">☆ Favourite</button>
+      <button id="refreshBtn" class="btn" type="button">↻ Refresh rates</button>
+    </div>
+    <p class="meta" id="rateMeta">Loading rates…</p>
+    <p class="error" id="errorBox" hidden></p>
+  </section>
+
+  <section id="rates" aria-label="Today's rates">
+    <div class="cards">
+      <article class="card gold" id="goldCard">
+        <h2>Gold <span class="purity-pills" role="group" aria-label="Gold purity">
+          <button type="button" data-purity="24K">24K</button><button type="button" data-purity="22K" class="active">22K</button><button type="button" data-purity="18K">18K</button>
+        </span></h2>
+        <p class="price" id="goldPrice">—</p>
+        <p class="sub" id="goldSub">per gram</p>
+        <p class="change" id="goldChange"></p>
+        <ul class="mini" id="goldMini"></ul>
+      </article>
+      <article class="card silver">
+        <h2>Silver</h2>
+        <p class="price" id="silverPrice">—</p>
+        <p class="sub" id="silverSub">per gram</p>
+        <p class="change" id="silverChange"></p>
+        <ul class="mini" id="silverMini"></ul>
+      </article>
+      <article class="card platinum">
+        <h2>Platinum</h2>
+        <p class="price" id="platinumPrice">—</p>
+        <p class="sub">per gram</p>
+        <p class="change" id="platinumChange"></p>
+        <ul class="mini" id="platinumMini"></ul>
+      </article>
+    </div>
+    <p class="note">Indicative published rates, excluding GST, TCS and making charges. Your jeweller’s board rate may differ — always confirm before buying. Source: <span id="sourceLinks"></span></p>
+    <div class="actions">
+      <button id="shareBtn" class="btn ghost" type="button">Share today’s rates</button>
+      <button id="copyBtn" class="btn ghost" type="button">Copy rates</button>
+      <label class="alert-box">Alert me in-page if 22K gold goes
+        <select id="alertDir"><option value="below">below</option><option value="above">above</option></select>
+        ₹<input id="alertPrice" type="number" min="0" step="1" placeholder="11500"> /g
+      </label>
+      <span id="alertMsg" role="status"></span>
+    </div>
+  </section>
+
+  <section id="charts" aria-label="Price charts">
+    <h2>Price trend</h2>
+    <div class="tabs" role="tablist" aria-label="Chart metal">
+      <button type="button" data-chart-metal="gold24k" class="active">Gold 24K</button>
+      <button type="button" data-chart-metal="gold22k">Gold 22K</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Chart range">
+      <button type="button" data-range="7" class="active">Weekly (7 days)</button>
+      <button type="button" data-range="30">Monthly (30 days)</button>
+    </div>
+    <div id="chartBox" class="chart-box" aria-live="polite"></div>
+    <p class="note" id="chartStats"></p>
+    <p class="note">Charts use the published daily history available from the source (currently the last 10 days). Silver, platinum and 18K history are not published in that table, so no chart is shown for them rather than inventing data.</p>
+  </section>
+
+  <section id="history" aria-label="Historical rates">
+    <h2>Historical gold rates</h2>
+    <div class="compare">
+      <label>Compare <select id="compareA"></select></label>
+      <label>with <select id="compareB"></select></label>
+      <p id="compareResult" role="status"></p>
+    </div>
+    <div class="table-wrap"><table id="historyTable">
+      <thead><tr><th>Date</th><th>24K /g</th><th>Change</th><th>22K /g</th><th>Change</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="note" id="historyNote"></p>
+    <button id="csvBtn" class="btn ghost" type="button">Download history as CSV</button>
+  </section>
+
+  <section id="calculator" aria-label="Jewellery price calculator">
+    <h2>GST &amp; making-charges calculator</h2>
+    <div class="calc-grid">
+      <label>Metal
+        <select id="calcMetal">
+          <option value="gold22k">Gold 22K</option><option value="gold24k">Gold 24K</option>
+          <option value="gold18k">Gold 18K</option><option value="silver">Silver</option>
+          <option value="platinum">Platinum</option>
+        </select>
+      </label>
+      <label>Weight (grams)<input id="calcWeight" type="number" min="0" step="0.01" value="10"></label>
+      <label class="check"><input id="makingOn" type="checkbox" checked> Include making charges</label>
+      <label>Making charges
+        <span class="inline"><input id="makingValue" type="number" min="0" step="0.1" value="12">
+        <select id="makingType"><option value="pct">% of base</option><option value="fixed">fixed ₹</option></select></span>
+      </label>
+      <label class="check"><input id="gstOn" type="checkbox" checked> Include GST</label>
+      <label>GST % (assumption — editable)<input id="gstValue" type="number" min="0" step="0.1" value="3"></label>
+    </div>
+    <dl class="breakdown">
+      <div><dt>Base metal value</dt><dd id="calcBase">—</dd></div>
+      <div><dt>Making charges</dt><dd id="calcMaking">—</dd></div>
+      <div><dt>GST</dt><dd id="calcGst">—</dd></div>
+      <div class="total"><dt>Estimated total</dt><dd id="calcTotal">—</dd></div>
+    </dl>
+    <p class="note">Assumptions are labelled and editable: GST defaults to 3% and making charges to 12%. Actual jeweller charges, wastage and taxes vary.</p>
+  </section>
+
+  <section id="insights" aria-label="Market insights">
+    <h2>Market Insights</h2>
+    <p class="meta">Analysis dated 18 December 2026, based on the published Hyderabad series verified that day. This is a dated snapshot, not a live feed.</p>
+    <ul>
+      <li><strong>Short-term (7 days): sideways to soft — low confidence.</strong> Hyderabad 24K gold eased from ₹13,102/g on 9 Dec to ₹12,763/g on 18 Dec 2026 (about −2.6% over the published 10-day window), with small daily falls into 18 Dec. A trend that has already moved this far can pause or reverse quickly.</li>
+      <li><strong>Medium-term (30 days): uncertain — low confidence.</strong> Indian gold prices follow international spot prices, the USD/INR rate, import duty and domestic demand. None of these can be forecast reliably from a 10-day local series alone.</li>
+      <li><strong>Volatility:</strong> the published window included a single-day fall of ₹267/g (11 Dec), so day-to-day swings of 1–2% are possible.</li>
+    </ul>
+    <p>Sources: <a href="https://www.goodreturns.in/gold-rates/hyderabad.html" rel="noopener">published Hyderabad gold rates</a> ·
+    <a href="https://www.ibja.co/" rel="noopener">India Bullion and Jewellers Association (IBJA)</a> benchmark rates.</p>
+    <p class="note"><strong>Disclaimer:</strong> forecasts are uncertain and not guaranteed. This is information, not financial advice.</p>
+  </section>
+
+  <section aria-label="Guides">
+    <h2>Understanding gold prices</h2>
+    <h3>24K vs 22K vs 18K gold</h3>
+    <p>24K gold is about 99.9% pure and is the usual reference for coins and bars. 22K (91.6% pure, hallmarked 916) is the standard for most Indian jewellery because it is harder and holds designs better. 18K (75% pure, hallmarked 750) is common in diamond and studded jewellery. Because purity differs, the per-gram price falls as karat falls — that is expected, not a discount.</p>
+    <h3>How the gold price is calculated</h3>
+    <p>Start with the day’s per-gram rate for the purity, multiply by the weight, add making charges (a percentage or fixed amount set by the jeweller), then add GST on the total. The calculator above does exactly this, with every assumption editable.</p>
+    <h3>GST and making charges</h3>
+    <p>Gold jewellery in India generally attracts 3% GST, applied on the value including making charges. Making charges vary widely by design and jeweller, so compare the final bill — not just the per-gram rate — between shops.</p>
+    <h3>What moves gold prices?</h3>
+    <p>International spot prices, the rupee–dollar exchange rate, import duty, central-bank buying, interest rates, inflation expectations and seasonal Indian demand (festivals and weddings) all influence the local rate. City rates differ slightly because of local association boards, transport and dealer margins.</p>
+    <nav class="city-links" aria-label="Gold rate by city">
+      <h3>Gold rate today by city</h3>
+      <p id="cityLinks"></p>
+      <p><a href="/silver-rate-today">Silver rate today</a> · <a href="/platinum-rate-today">Platinum rate today</a> ·
+      <a href="/22k-gold-rate-today">22K gold rate today</a> · <a href="/24k-gold-rate-today">24K gold rate today</a> ·
+      <a href="/18k-gold-rate-today">18K gold rate today</a></p>
+    </nav>
+  </section>
+</main>
+
+<footer>
+  <p>GoldRate – Precious Metals Tracker. Rates are indicative and sourced as linked above; confirm with your jeweller before buying. Not financial advice.</p>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
